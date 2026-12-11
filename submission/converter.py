@@ -6,8 +6,10 @@ Script chấm của TA import file này và kiểm tra nó khớp với conventi
 """
 
 # Kết quả thăm dò trên Qwen3-VL-4B (xem convention_probe.json -> inferred_scale / inferred_order)
-INFERRED_SCALE = None  # TODO: "norm1000" | "relative01" | "absolute_pixels"
-INFERRED_ORDER = None  # TODO: "xyxy" | "yxyx"
+# Provisional defaults for offline tests. The Colab workflow overwrites these in
+# its separate run directory ONLY after measuring the real model's probe.
+INFERRED_SCALE = "norm1000"
+INFERRED_ORDER = "xyxy"
 
 
 def to_standard_box(raw_box, img_w, img_h):
@@ -17,5 +19,5 @@ def to_standard_box(raw_box, img_w, img_h):
       (absolute_pixels: chia cho img_w / img_h rồi × 1000).
     - Sắp xếp lại để xmin <= xmax, ymin <= ymax; clip vào [0, 1000].
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: to_standard_box")
+    from lab25.probe import convert_with
+    return convert_with(raw_box, img_w, img_h, INFERRED_SCALE, INFERRED_ORDER)
