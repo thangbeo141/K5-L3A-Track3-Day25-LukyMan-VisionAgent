@@ -1,7 +1,7 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
 **Nhóm:** TODO (khớp `group_name` trong group_info.json)  
-**Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
+**Model & hạ tầng:** Notebook demo chạy `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4. Notebook và API nội bộ chạy trong cùng runtime, nên luồng này không cần ngrok.
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
 > Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
@@ -12,7 +12,7 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
+| Lê Anh Quân | 2A202603576 | Infra & Sweep Lead | Xây dựng notebook và gói chạy Lab 25 trên Colab T4. Tự động dò quy ước tọa độ, chạy probe, sweep 4 mức, main và kiểm thử abstention, rồi xuất ZIP kèm trace và ảnh overlay. Bổ sung hàm tính IoU, chuẩn hóa khung bằng chứng và các bài test cho luồng Colab (commit `d5edb54`). |
 | Kim Đức Thắng | 2A202603702 | Chuẩn bị dữ liệu (Data & Probe) | Dùng AI hỗ trợ chuẩn bị 13 ảnh demo cho Bước 1, gồm nhãn quyết định, khung bằng chứng và lý do từ chối. |
 | TODO | TODO | Core Pipeline Lead | TODO |
 | TODO | TODO | Stress Test & QA Lead | TODO |
