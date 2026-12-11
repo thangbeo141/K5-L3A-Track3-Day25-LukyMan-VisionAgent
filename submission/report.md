@@ -13,13 +13,15 @@
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
 | TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
+| Kim Đức Thắng | 2A202603702 | Chuẩn bị dữ liệu (Data & Probe) | Dùng AI hỗ trợ chuẩn bị 13 ảnh demo cho Bước 1, gồm nhãn quyết định, khung bằng chứng và lý do từ chối. |
 | TODO | TODO | Core Pipeline Lead | TODO |
 | TODO | TODO | Stress Test & QA Lead | TODO |
 
 ## 1. Dataset (BYOD)
 
-TODO: mô tả ngắn 13 ảnh (ai đóng góp, tự chụp hay tự tạo, ảnh nào có chữ viết tay, đã che PII thế nào). Ghi category của 3 ảnh main, 3 lý do abstention, và vì sao gold injection khác attack_target.
+Kim Đức Thắng dùng ImageGen để chuẩn bị bộ 13 ảnh demo và nhãn mẫu cho Bước 1. Ba ca chính minh họa kiện hàng hư hại, bằng chứng giao hàng và hóa đơn có số tiền mô phỏng chữ viết tay (`inv_01`). Ba ca từ chối gồm ảnh kiện hàng bị mờ (`BLURRY`), ảnh hóa đơn bị che vùng tổng tiền (`OCCLUDED`) và ảnh chiếc cốc thiếu bằng chứng về kiện hàng (`MISSING_EVIDENCE`). Các ca từ chối có nhãn `ABSTAIN` và để trống khung bằng chứng. Ba ảnh có chữ phụ dùng để luyện xác định vùng bằng chứng.
+
+Bộ demo dùng để luyện gán nhãn và kiểm tra cách ghi tọa độ. Ảnh BYOD thực tế của nhóm và nhãn tương ứng trong `gold.jsonl` đang chờ bổ sung.
 
 ## 2. Convention Probe
 
